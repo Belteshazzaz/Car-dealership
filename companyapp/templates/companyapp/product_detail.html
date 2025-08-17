@@ -47,27 +47,22 @@
             }
           </script>
           <div class="swiper-wrapper align-items-center">
+    <!-- Main image -->
+    {% comment %} <div class="swiper-slide img">
+        <img src="{{ product_detail.main_image.url }}" alt="{{ product_detail.title }}">
+    </div> {% endcomment %}
 
-            <div class="swiper-slide">
-              <img src="{{product_detail.image.url}}" alt="">
-            </div>
+    <!-- Loop through extra images -->
+    {% for img in product_images %}
+        <div class="swiper-slide img">
+            <img src="{{ img.image.url }}" alt="{{ product_detail.title }}">
+        </div>
+    {% endfor %}
+</div>
 
-            <div class="swiper-slide">
-              <img src="{{product_detail.image.url}}" alt="">
-            </div>
-
-            <div class="swiper-slide">
-              <img src="{{product_detail.image.url}}" alt="">
-            </div>
-
-            <div class="swiper-slide">
-              <img src="{{product_detail.image.url}}" alt="">
-            </div>
-
-          </div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-pagination"></div>
+<div class="swiper-button-prev"></div>
+<div class="swiper-button-next"></div>
+<div class="swiper-pagination"></div>
         </div>
 
         <div class="row justify-content-between gy-4 mt-4">
@@ -83,13 +78,20 @@
 
           <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
             <div class="portfolio-info">
-              <h3>Project information</h3>
+              <h3>Product information</h3>
               <ul>
                 <li><strong>Category</strong> {{product_detail.category}}</li>
-                <li><strong>Client</strong> {{product_detail.client}}</li>
-                <li><strong>Project date</strong> 01 March, 2020</li>
-                <li><strong>Project URL</strong> <li href="#">{{product_detail.url}}</li>
-                <li><a href="#" class="btn-visit align-self-start">Visit Website</a></li>
+                <li><strong>Mileage</strong> {{ product_detail.mileage }}</li>
+                <li><strong>Transmission</strong> {{ product_detail.transmission }}</li>
+                <li><strong>Price</strong> {{ product_detail.price }}</li>
+                <li><strong>Product date</strong>{{product_detail.year}}</li>
+                <li>
+                  <a href="https://wa.me/2348012345678?text=Hi,%20I%20am%20interested%20in%20the%20{{ product_detail.title }}" 
+   target="_blank" 
+   class="btn-visit align-self-start">
+   Contact Dealer
+</a>
+                </li>
               </ul>
             </div>
           </div>
