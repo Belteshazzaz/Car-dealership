@@ -63,3 +63,47 @@ class ProductImage(models.Model):
     
     def __str__(self):
         return f"{self.product.title} - Image"
+    
+class Team(models.Model):
+    fullname = models.CharField(max_length=100, default='')
+    role_company = models.CharField(max_length=100, default='')
+    image = models.ImageField(upload_to='image_team')
+    urlx = models.CharField(max_length=100, default='')
+    urlfacebook = models.CharField(max_length=100, default='')
+    urlinstagram = models.CharField(max_length=100, default='')
+    urllinkedin = models.CharField(max_length=100, default='')
+    speed = models.TextField(max_length=100, default='')
+    
+    def __str__(self):
+        return self.fullname
+    
+class Faq(models.Model):
+    question = models.CharField(max_length=200, default='')
+    reply = models.TextField(max_length=1000, default='')
+    speed = models.CharField(max_length=100, default='')
+    
+    def __str__(self):
+        return self.question
+    
+class Contactform(models.Model):
+    name = models.CharField(max_length=100, default='')
+    email = models.EmailField()
+    subject = models.CharField(max_length=200, default='')
+    message = models.TextField()
+    date_message = models.DateTimeField(null=True, blank=True)
+    
+    def __str__(self):
+        return self.email
+    
+class Generalsetting(models.Model):
+    favicon = models.ImageField(upload_to='image_favicon', null=True, blank=True)
+    logo = models.ImageField(upload_to='image_logo', null=True, blank=True)
+    companyname = models.CharField(max_length=100, default='')
+    email1 = models.EmailField()
+    email2 = models.EmailField()
+    phone = models.CharField(max_length=100, default='')
+    address = models.CharField(max_length=200, default='')
+    urlinstagram = models.CharField(max_length=100, default='')
+    
+    def __str__(self):
+        return self.companyname

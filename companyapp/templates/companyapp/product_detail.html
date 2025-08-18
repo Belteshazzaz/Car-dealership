@@ -1,104 +1,109 @@
 {% extends 'companyapp/base.html' %} {% load static %} {% block content %}
-    <!-- Page Title -->
-    <div class="page-title" data-aos="fade">
-      <div class="heading">
-        <div class="container">
-          <div class="row d-flex justify-content-center text-center">
-            <div class="col-lg-8">
-              <h1>{{ product_detail.title }}
-              <p class="mb-0">{{ product_detail.short_description }}</p>
-            </div>
-          </div>
+<!-- Page Title -->
+<div class="page-title" data-aos="fade">
+  <div class="heading">
+    <div class="container">
+      <div class="row d-flex justify-content-center text-center">
+        <div class="col-lg-8">
+          <h1>{{ product_detail.title }}</h1>
+          <p class="mb-0">{{ product_detail.short_description }}</p>
         </div>
       </div>
-      <nav class="breadcrumbs">
-        <div class="container">
-          <ol>
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li class="current">Product Details</li>
-          </ol>
-        </div>
-      </nav>
-    </div><!-- End Page Title -->
-
-    <!-- Portfolio Details Section -->
-    <section id="portfolio-details" class="portfolio-details section">
-
-      <div class="container" data-aos="fade-up">
-
-        <div class="portfolio-details-slider swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "navigation": {
-                "nextEl": ".swiper-button-next",
-                "prevEl": ".swiper-button-prev"
-              },
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              }
-            }
-          </script>
-          <div class="swiper-wrapper align-items-center">
-    <!-- Main image -->
-    {% comment %} <div class="swiper-slide img">
-        <img src="{{ product_detail.main_image.url }}" alt="{{ product_detail.title }}">
-    </div> {% endcomment %}
-
-    <!-- Loop through extra images -->
-    {% for img in product_images %}
-        <div class="swiper-slide img">
-            <img src="{{ img.image.url }}" alt="{{ product_detail.title }}">
-        </div>
-    {% endfor %}
+    </div>
+  </div>
+  <nav class="breadcrumbs">
+    <div class="container">
+      <ol>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li class="current">Product Details</li>
+      </ol>
+    </div>
+  </nav>
 </div>
+<!-- End Page Title -->
 
-<div class="swiper-button-prev"></div>
-<div class="swiper-button-next"></div>
-<div class="swiper-pagination"></div>
+<!-- Product Details Section -->
+<section id="portfolio-details" class="portfolio-details section">
+  <div class="container" data-aos="fade-up">
+    <!-- Swiper slider -->
+    <div class="portfolio-details-slider swiper init-swiper">
+      <script type="application/json" class="swiper-config">
+        {
+          "loop": true,
+          "speed": 600,
+          "autoplay": {
+            "delay": 5000
+          },
+          "slidesPerView": "auto",
+          "navigation": {
+            "nextEl": ".swiper-button-next",
+            "prevEl": ".swiper-button-prev"
+          },
+          "pagination": {
+            "el": ".swiper-pagination",
+            "type": "bullets",
+            "clickable": true
+          }
+        }
+      </script>
+
+      <div class="swiper-wrapper align-items-center">
+        <!-- Main image -->
+        <div class="swiper-slide">
+          <img
+            src="{{ product_detail.main_image.url }}"
+            alt="{{ product_detail.title }}"
+          />
         </div>
 
-        <div class="row justify-content-between gy-4 mt-4">
-
-          <div class="col-lg-8" data-aos="fade-up">
-            <div class="portfolio-description">
-              <h2>{{product_detail.title}}</h2>
-              <p>
-                {{product_detail.description}}
-              </p>
-            </div>
-          </div>
-
-          <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
-            <div class="portfolio-info">
-              <h3>Product information</h3>
-              <ul>
-                <li><strong>Category</strong> {{product_detail.category}}</li>
-                <li><strong>Mileage</strong> {{ product_detail.mileage }}</li>
-                <li><strong>Transmission</strong> {{ product_detail.transmission }}</li>
-                <li><strong>Price</strong> {{ product_detail.price }}</li>
-                <li><strong>Product date</strong>{{product_detail.year}}</li>
-                <li>
-                  <a href="https://wa.me/2348012345678?text=Hi,%20I%20am%20interested%20in%20the%20{{ product_detail.title }}" 
-   target="_blank" 
-   class="btn-visit align-self-start">
-   Contact Dealer
-</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
+        <!-- Extra gallery images -->
+        {% for img in product_images %}
+        <div class="swiper-slide">
+          <img src="{{ img.image.url }}" alt="{{ product_detail.title }}" />
         </div>
-
+        {% endfor %}
       </div>
 
-    </section><!-- /Product Details Section -->
+      <!-- Swiper navigation -->
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- Product info & description -->
+    <div class="row gy-4 mt-4">
+      <div class="col-lg-4">
+        <div class="portfolio-info">
+          <h3>{{ product_detail.title }}</h3>
+          <ul>
+            <li><strong>Category</strong> {{ product_detail.category }}</li>
+            <li><strong>Year</strong> {{ product_detail.year }}</li>
+            <li><strong>Mileage</strong> {{ product_detail.mileage }}</li>
+            <li>
+              <strong>Transmission</strong> {{ product_detail.transmission }}
+            </li>
+            <li><strong>Price</strong> {{ product_detail.price }}</li>
+          </ul>
+
+          <!-- WhatsApp Contact Dealer -->
+          <a
+            href="https://wa.me/2347013623663?text=Hi,%20I%20am%20interested%20in%20the%20{{ product_detail.title }}"
+            target="_blank"
+            class="btn-visit align-self-start"
+          >
+            Contact Dealer
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="portfolio-description">
+          <h2>Description</h2>
+          <p>{{ product_detail.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /Product Details Section -->
 {% endblock %}

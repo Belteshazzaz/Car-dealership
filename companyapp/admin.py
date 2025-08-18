@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import About, Product, Service, Slider, ProductImage
+from .models import About, Contactform, Faq, Generalsetting, Product, Service, Slider, ProductImage, Team
 
 class ProductImageInline(admin.TabularInline):  # Or StackedInline
     model = ProductImage
@@ -17,3 +17,7 @@ admin.site.register(Slider)
 admin.site.register(About)
 admin.site.register(Service)
 admin.site.register(Product, ProductAdmin)
+admin.site.register(Team)
+admin.site.register(Faq)
+admin.site.register(Contactform)
+admin.site.register(Generalsetting)
