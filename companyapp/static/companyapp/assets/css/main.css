@@ -1796,3 +1796,53 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+
+.social-links .social-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: #333;
+  text-decoration: none;
+  margin-left: 15px;
+  transition: color 0.3s ease;
+}
+
+.social-links .social-icon span {
+  opacity: 0;
+  margin-left: 5px;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.social-links .social-icon:hover {
+  color: #e1306c; /* Instagram pink tone */
+}
+
+.social-links .social-icon:hover span {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.search-toggle {
+  position: relative;
+  margin-left: 20px;
+}
+
+.search-box {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: #fff;
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 5px 8px;
+  width: 180px;
+}

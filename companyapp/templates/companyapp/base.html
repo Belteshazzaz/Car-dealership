@@ -58,6 +58,26 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+    <style>
+      .search-box {
+        display: none; /* hidden by default */
+      }
+      .search-box.active {
+        display: block; /* visible when toggled */
+      }
+
+      .search-box {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.4s ease;
+        opacity: 0;
+      }
+
+      .search-box.active {
+        max-height: 200px; /* adjust if your box is taller */
+        opacity: 1;
+      }
+    </style>
   </head>
 
   <body class="index-page">
@@ -77,9 +97,13 @@
             >
           </div>
           <div class="social-links d-none d-md-flex align-items-center">
-            <a href="{{ generalsetting.urlinstagram }}" class="instagram"
-              ><i class="bi bi-instagram"></i
-            ></a>
+            <a
+              href="{{ generalsetting.urlinstagram }}"
+              class="social-icon instagram"
+            >
+              <i class="bi bi-instagram"></i>
+              <span>Instagram</span>
+            </a>
           </div>
         </div>
       </div>
@@ -107,6 +131,15 @@
             </ul>
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
           </nav>
+
+          <div class="search-toggle">
+            <i class="bi bi-search" id="search-icon"></i>
+            <div class="search-box" id="search-box">
+              <form method="get" action="#">
+                <input type="text" name="q" placeholder="Search cars..." />
+              </form>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -194,5 +227,31 @@
 
     <!-- Main JS File -->
     <script src="{% static 'companyapp/assets/js/main.js' %}"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchIcon = document.getElementById("search-icon");
+        const searchBox = document.getElementById("search-box");
+
+        searchIcon.addEventListener("click", () => {
+          if (searchBox.style.display === "block") {
+            searchBox.style.display = "none";
+          } else {
+            searchBox.style.display = "block";
+          }
+        });
+      });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchIcon = document.getElementById("search-icon");
+        const searchBox = document.getElementById("search-box");
+
+        searchIcon.addEventListener("click", function () {
+          searchBox.classList.toggle("active");
+        });
+      });
+    </script>
   </body>
 </html>
